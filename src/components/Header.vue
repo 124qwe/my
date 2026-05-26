@@ -13,7 +13,7 @@ const emit = defineEmits(['toggle-history'])
       <div class="banner-star left">⭐</div>
       <div class="header-left">
         <span class="header-logo">🎲</span>
-        <h1 class="header-title">随机决策器</h1>
+        <h1 class="header-title">宝宝的随机日常</h1>
       </div>
       <button
         class="history-btn"

@@ -25,6 +25,24 @@ const particles = computed(() => {
   }))
 })
 
+const loveMessages = [
+  '宝宝记得按时吃饭',
+  '宝宝俺想你了',
+  '老婆老婆木啊',
+  '永远喜欢小宝宝',
+  '宝宝少打点游戏',
+  '有没有想我呀',
+  '当你看到这句话的时候，我已经想你一千遍了',
+  '给你一榔头',
+  '926',
+  '要亲亲',
+]
+
+const randomMessage = computed(() => {
+  if (!props.visible) return ''
+  return loveMessages[Math.floor(Math.random() * loveMessages.length)]
+})
+
 function formatProb(prob) {
   return (prob * 100).toFixed(1) + '%'
 }
@@ -57,6 +75,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
       <div class="result-card" @click="onBackdropClick">
         <p class="result-label">🎯 命运选择了</p>
         <h2 class="result-name">{{ result.name }}</h2>
+        <p class="love-message">{{ randomMessage }}</p>
         <div class="result-prob">
           <span class="prob-label">被选中概率</span>
           <span class="prob-value">{{ formatProb(result.probability) }}</span>
@@ -150,11 +169,24 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   font-family: var(--font-result);
   font-size: 44px;
   color: var(--coral);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   line-height: 1.15;
   word-break: break-word;
   position: relative;
   text-shadow: 2px 2px 0 rgba(255, 107, 107, 0.15);
+}
+
+.love-message {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--pink);
+  margin-bottom: 20px;
+  position: relative;
+  padding: 6px 16px;
+  display: inline-block;
+  background: rgba(255, 140, 200, 0.08);
+  border-radius: var(--radius-round);
+  line-height: 1.4;
 }
 
 .result-prob {
